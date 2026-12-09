@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RELAPSE HOST</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #050505;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    text-align: center;
+    padding: 30px;
+    background: #101010;
+    border-bottom: 2px solid #00ff66;
+}
+
+header h1 {
+    color: #00ff66;
+    letter-spacing: 5px;
+    font-size: 34px;
+}
+
+header p { color: #aaa; }
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 20px;
+    flex-wrap: wrap;
+}
+
+button {
+    background: #111;
+    color: #00ff66;
+    border: 1px solid #00ff66;
+    padding: 13px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: .2s;
+}
+
+button:hover {
+    background: #00ff66;
+    color: black;
+}
+
+.container {
+    max-width: 750px;
+    margin: auto;
+    padding: 15px;
+}
+
+.console {
+    display: none;
+    margin-top: 20px;
+}
+
+.console h2 {
+    color: #00ff66;
+    border-bottom: 1px solid #333;
+    padding-bottom: 12px;
+}
+
+.host {
+    background: #101010;
+    border: 1px solid #252525;
+    border-left: 3px solid #00ff66;
+    border-radius: 9px;
+    padding: 17px;
+    margin: 12px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.host h3 { margin: 0 0 6px; }
+.host p { margin: 0; color: #888; font-size: 12px; }
+
+input {
+    width: 100%;
+    padding: 15px;
+    background: #111;
+    color: white;
+    border: 1px solid #00ff66;
+    border-radius: 7px;
+    margin: 10px 0;
+    font-size: 15px;
+}
+
+.urlbox {
+    background: #101010;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+footer {
+    text-align: center;
+    color: #555;
+    padding: 35px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>RELAPSE</h1>
+    <p>PLAYSTATION HOST COLLECTION</p>
+    <small>by ardacy2112</small>
+</header>
+
+<nav>
+    <button onclick="show('ps3')">PS3</button>
+    <button onclick="show('ps4')">PS4</button>
+    <button onclick="show('ps5')">PS5</button>
+</nav>
+
+<div class="container">
+
+    <div class="urlbox">
+        <h3>ENTER CUSTOM URL</h3>
+        <input id="url" type="url"
+        placeholder="https://example.com">
+        <button onclick="openCustom()">OPEN URL</button>
+        <p id="status"></p>
+    </div>
+
+    <!-- PS3 -->
+    <section class="console" id="ps3">
+        <h2>PLAYSTATION 3</h2>
+
+        <div class="host">
+            <div>
+                <h3>PS3Xploit</h3>
+                <p>Original PS3Xploit website</p>
+            </div>
+            <button onclick="openHost('https://www.ps3xploit.me/')">
+                OPEN
+            </button>
+        </div>
+    </section>
+
+    <!-- PS4 -->
+    <section class="console" id="ps4">
+        <h2>PLAYSTATION 4</h2>
+
+        <div class="host">
+            <div>
+                <h3>Kameleon Host</h3>
+                <p>Kameleon PS4 host</p>
+            </div>
+            <button onclick="openHost('https://kameleon.to/')">
+                OPEN
+            </button>
+        </div>
+
+        <div class="host">
+            <div>
+                <h3>ES7IN1</h3>
+                <p>ES7IN1 PS4 host</p>
+            </div>
+            <button onclick="openHost('https://es7in1.site/')">
+                OPEN
+            </button>
+        </div>
+
+        <div class="host">
+            <div>
+                <h3>KARO218</h3>
+                <p>KARO PS4 host</p>
+            </div>
+            <button onclick="openHost('https://karo218.ir/900/')">
+                OPEN
+            </button>
+        </div>
+
+        <div class="host">
+            <div>
+                <h3>LEEFUL</h3>
+                <p>Leeful PS4 host</p>
+            </div>
+            <button onclick="openHost('https://leeful.github.io/')">
+                OPEN
+            </button>
+        </div>
+    </section>
+
+    <!-- PS5 -->
+    <section class="console" id="ps5">
+        <h2>PLAYSTATION 5</h2>
+
+        <div class="host">
+            <div>
+                <h3>RELAPSE</h3>
+                <p>Relapse by ardacy2112</p>
+            </div>
+            <button onclick="openHost('https://ardacy2112.github.io/relapseardacy/')">
+                OPEN
+            </button>
+        </div>
+
+        <div class="host">
+            <div>
+                <h3>Relapse Upstream</h3>
+                <p>Community Relapse project</p>
+            </div>
+            <button onclick="openHost('https://ntfargo.github.io/Relapse-Exploit/')">
+                OPEN
+            </button>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    RELAPSE HOST © 2026<br>
+    ardacy2112
+</footer>
+
+<script>
+function show(id) {
+    document.querySelectorAll('.console').forEach(section => {
+        section.style.display = 'none';
+    });
+
+    document.getElementById(id).style.display = 'block';
+}
+
+function openHost(url) {
+    window.open(url, '_blank');
+}
+
+function openCustom() {
+    let url = document.getElementById('url').value.trim();
+
+    try {
+        let parsed = new URL(url);
+
+        if (parsed.protocol !== 'https:' &&
+            parsed.protocol !== 'http:') {
+            throw new Error();
+        }
+
+        window.open(parsed.href, '_blank');
+        document.getElementById('status').textContent = '';
+    } catch {
+        document.getElementById('status').textContent =
+            'Invalid URL!';
+    }
+}
+
+show('ps5');
+</script>
+
+</body>
+</html>
