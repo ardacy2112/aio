@@ -1,0 +1,368 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RELAPSE HOST</title>
+
+<style>
+:root {
+    --green: #00ff66;
+    --bg: #080a09;
+    --panel: #111512;
+    --border: #252c27;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: #eee;
+    font-family: Arial, sans-serif;
+}
+
+.header {
+    text-align: center;
+    padding: 24px 10px;
+    background: #0d110e;
+    border-bottom: 1px solid #263b2d;
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: 5px;
+    color: var(--green);
+    text-shadow: 0 0 15px #00ff6655;
+}
+
+.subtitle {
+    color: #777;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-top: 7px;
+}
+
+.top-info {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.info {
+    background: #151c17;
+    border: 1px solid #29392d;
+    color: #aaa;
+    border-radius: 5px;
+    padding: 7px 12px;
+    font-size: 11px;
+}
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    padding: 16px;
+    max-width: 750px;
+    margin: auto;
+}
+
+.tab {
+    flex: 1;
+    padding: 14px 5px;
+    background: #141814;
+    border: 1px solid #303a32;
+    border-radius: 6px;
+    color: #888;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.tab.active {
+    background: var(--green);
+    border-color: var(--green);
+    color: #000;
+    box-shadow: 0 0 15px #00ff6633;
+}
+
+.container {
+    max-width: 750px;
+    margin: auto;
+    padding: 0 16px 30px;
+}
+
+.section-title {
+    color: var(--green);
+    font-size: 13px;
+    letter-spacing: 2px;
+    border-bottom: 1px solid #26332a;
+    padding-bottom: 12px;
+    margin-top: 20px;
+}
+
+.console-content {
+    display: none;
+}
+
+.console-content.active {
+    display: block;
+}
+
+.host {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 15px;
+    margin: 10px 0;
+    transition: .2s;
+}
+
+.host:hover {
+    border-color: var(--green);
+    background: #151d17;
+}
+
+.host-name {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.host-desc {
+    font-size: 11px;
+    color: #777;
+    margin-top: 5px;
+}
+
+.open {
+    border: 0;
+    background: var(--green);
+    color: #000;
+    padding: 11px 18px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    min-width: 75px;
+}
+
+.open:hover {
+    background: white;
+}
+
+.url-panel {
+    background: #111612;
+    border: 1px solid #29392d;
+    padding: 17px;
+    border-radius: 8px;
+    margin-top: 22px;
+}
+
+.url-panel h3 {
+    color: var(--green);
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-top: 0;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    background: #080b09;
+    border: 1px solid #303b32;
+    color: white;
+    border-radius: 5px;
+    outline: none;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+input:focus {
+    border-color: var(--green);
+}
+
+.open-url {
+    width: 100%;
+    padding: 13px;
+    background: var(--green);
+    color: black;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.status {
+    color: #888;
+    font-size: 11px;
+    margin-top: 10px;
+}
+
+.footer {
+    text-align: center;
+    padding: 25px;
+    color: #555;
+    border-top: 1px solid #222;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+@media(max-width:400px) {
+    .host { padding: 12px; }
+    .open { padding: 10px; min-width: 65px; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo">RELAPSE</div>
+    <div class="subtitle">PLAYSTATION HOST</div>
+
+    <div class="top-info">
+        <span class="info">BY ARDACY2112</span>
+        <span class="info">HOST COLLECTION</span>
+    </div>
+</header>
+
+<nav class="tabs">
+    <button class="tab" onclick="selectConsole('ps3',this)">PS3</button>
+    <button class="tab" onclick="selectConsole('ps4',this)">PS4</button>
+    <button class="tab active" onclick="selectConsole('ps5',this)">PS5</button>
+</nav>
+
+<main class="container">
+
+<!-- PS3 -->
+<section id="ps3" class="console-content">
+    <div class="section-title">PLAYSTATION 3 HOSTS</div>
+
+    <div class="host">
+        <div>
+            <div class="host-name">PS3Xploit</div>
+            <div class="host-desc">Original PS3Xploit</div>
+        </div>
+        <button class="open" onclick="openHost('https://www.ps3xploit.me/')">OPEN</button>
+    </div>
+</section>
+
+<!-- PS4 -->
+<section id="ps4" class="console-content">
+    <div class="section-title">PLAYSTATION 4 HOSTS</div>
+
+    <div class="host">
+        <div>
+            <div class="host-name">Kameleon Host</div>
+            <div class="host-desc">PS4 Host</div>
+        </div>
+        <button class="open" onclick="openHost('https://kameleon.to/')">OPEN</button>
+    </div>
+
+    <div class="host">
+        <div>
+            <div class="host-name">ES7IN1</div>
+            <div class="host-desc">PS4 Host</div>
+        </div>
+        <button class="open" onclick="openHost('https://es7in1.site/')">OPEN</button>
+    </div>
+
+    <div class="host">
+        <div>
+            <div class="host-name">KARO218</div>
+            <div class="host-desc">PS4 Host</div>
+        </div>
+        <button class="open" onclick="openHost('https://karo218.ir/900/')">OPEN</button>
+    </div>
+
+    <div class="host">
+        <div>
+            <div class="host-name">LEEFUL</div>
+            <div class="host-desc">PS4 Host</div>
+        </div>
+        <button class="open" onclick="openHost('https://leeful.github.io/')">OPEN</button>
+    </div>
+</section>
+
+<!-- PS5 -->
+<section id="ps5" class="console-content active">
+    <div class="section-title">PLAYSTATION 5 HOSTS</div>
+
+    <div class="host">
+        <div>
+            <div class="host-name">RELAPSE</div>
+            <div class="host-desc">Official Relapse Host</div>
+        </div>
+        <button class="open" onclick="openHost('https://ardacy2112.github.io/relapseardacy/')">OPEN</button>
+    </div>
+
+    <div class="host">
+        <div>
+            <div class="host-name">RELAPSE UPSTREAM</div>
+            <div class="host-desc">Community Host</div>
+        </div>
+        <button class="open" onclick="openHost('https://ntfargo.github.io/Relapse-Exploit/')">OPEN</button>
+    </div>
+</section>
+
+<div class="url-panel">
+    <h3>▸ CUSTOM HOST / URL</h3>
+    <input id="customURL" type="url"
+    placeholder="https://example.com">
+    <button class="open-url" onclick="openCustom()">
+        OPEN URL
+    </button>
+    <div class="status" id="status">Enter a website address above.</div>
+</div>
+
+</main>
+
+<footer class="footer">
+    RELAPSE HOST © 2026<br><br>
+    POWERED BY ARDACY2112
+</footer>
+
+<script>
+function selectConsole(id, button) {
+    document.querySelectorAll('.console-content')
+        .forEach(x => x.classList.remove('active'));
+
+    document.querySelectorAll('.tab')
+        .forEach(x => x.classList.remove('active'));
+
+    document.getElementById(id).classList.add('active');
+    button.classList.add('active');
+}
+
+function openHost(url) {
+    window.open(url, '_blank');
+}
+
+function openCustom() {
+    const input = document.getElementById('customURL');
+    const status = document.getElementById('status');
+
+    try {
+        const url = new URL(input.value.trim());
+
+        if (!['http:', 'https:'].includes(url.protocol))
+            throw new Error();
+
+        window.open(url.href, '_blank');
+        status.textContent = 'Opening website...';
+    } catch {
+        status.textContent = 'Please enter a valid URL.';
+    }
+}
+</script>
+
+</body>
+</html>
